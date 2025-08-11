@@ -118,9 +118,19 @@
         </v-list>
       </v-navigation-drawer>
 
+
+    <v-btn
+    color="primary"
+    class="ma-4"
+    @click="$router.go(-1)"
+  >
+    <v-icon left>mdi-arrow-left</v-icon>
+    Back to Services
+  </v-btn>
+
    <!-- Heading Block -->
     <div data-aos="fade-up" >
-            <v-container class="pa-4 pa-md-3 mt-10">
+  <v-container class="pa-4 pa-md-3 mt-10">
   <v-row justify="center">
     <v-col cols="12" md="10">
       <h2 class="text-left" style="font-size: 38px; font-weight: 900;">
@@ -200,14 +210,9 @@
   </v-card>
 </v-dialog>
 </template>
-
-
 <script setup>
 import { useRoute } from 'vue-router'
 
-const route = useRoute()
-
-// Sample items (same structure as original)
 import poster1 from "@/assets/calendars/poster1.jpg";
 import poster2 from "@/assets/calendars/poster2.jpeg";
 import poster3 from "@/assets/calendars/calendarss.jpeg";
@@ -264,8 +269,7 @@ import receipt3 from "@/assets/receipts/receipt6.jpg";
 import receipt4 from "@/assets/receipts/receipts5.jpg";
 
 
-
-// Import other images here...
+const route = useRoute()
 
 const allItems = [
  {
