@@ -599,6 +599,13 @@ const navLinks = [
 ]
 
 onMounted(() => {
+
+  const savedPage = sessionStorage.getItem('servicesPage')
+  if (savedPage) {
+    currentPage.value = parseInt(savedPage)
+    sessionStorage.removeItem('servicesPage') // Clear after using
+  }
+
   AOS.init({
     duration: 1000,
     once: false, // Change to false for re-trigger on scroll or if true only animate once on scroll 

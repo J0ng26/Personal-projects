@@ -119,9 +119,10 @@
       </v-navigation-drawer>
 
 
-    <v-btn
+  <!-- Add back button -->
+  <v-btn
     color="primary"
-    class="ma-4"
+    class="ma-14"
     @click="$router.go(-1)"
   >
     <v-icon left>mdi-arrow-left</v-icon>

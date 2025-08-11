@@ -19,6 +19,10 @@ const routes = [
     path: "/services",
     name: "Services",
     component: Services,
+    // Add meta to preserve state
+    meta: { 
+      preserveState: true
+    }
   },
   {
     path: "/contact",
@@ -37,10 +41,26 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-
+  
+  // Add scrollBehavior
   scrollBehavior(to, from, savedPosition) {
-    return { top: 0, };  
-  },
+    if (savedPosition) {
+      return savedPosition;
+    }
+    
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth'
+      }
+    }
+
+    // Only scroll to top if not returning to Services
+    if (from.name !== 'Examples' || to.name !== 'Services') {
+      return { top: 0 }
+    }
+  }
 });
+
 
 export default router;
