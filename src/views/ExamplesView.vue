@@ -135,9 +135,27 @@
       <p style="font-size: 20px; text-align: justify;">
         {{ item?.description }}
       </p>
+
+     <h4  class="mt-4 mb-5 text-md-h5 font-weight-medium" style="font-size: 30px;">
+      Available Sizes:
+    </h4>
+
+    <ul class="pl-4">
+      <li
+        v-for="(size, i) in item.sizes"
+        :key="i"
+        class="text-md-h6"
+        style="font-size: 25px;"
+      >
+        {{ size }}
+      </li>
+    </ul>
+   
     </v-col>
   </v-row>
 </v-container>
+
+
 
     <v-row justify="center" class="mt-5">
   <v-col
@@ -250,17 +268,28 @@ import receipt4 from "@/assets/receipts/receipts5.jpg";
 // Import other images here...
 
 const allItems = [
-  {
-    id: 'posters',
-    title: 'Poster',
-    subtitle: 'CALENDARS',
-    subtitleColor: 'blue',
-    carouselImages: [poster1, poster2, poster3, poster4, poster5, poster6],
-    description: ` Looking for a practical yet eye-catching way to showcase your brand all year round? Our custom 
-    poster calendars combine functionality with vibrant design, perfect for homes, offices, schools, or giveaways. 
-    Choose your layout, upload your logo and images, and we’ll handle the rest with high-quality printing and durable
-     materials.`,
+ {
+  id: 'posters',
+  title: 'Poster',
+  subtitle: 'CALENDARS',
+  subtitleColor: 'blue',
+  carouselImages: [poster1, poster2, poster3, poster4, poster5, poster6],
+  description: `Looking for a practical yet eye-catching way to showcase your brand all year round? 
+Our custom poster calendars combine functionality with vibrant design — perfect for homes, offices, 
+schools, or giveaways. Choose your layout, upload your logo and images, and we’ll handle the rest 
+with high-quality printing and durable materials.`,
+
+ sizes: [
+    'A4 Size',
+    'A5 Size',
+    'Custom sizes upon request'
+  ],
+  priceRange: {
+    minimum: '₱500',
+    bulk: '₱350/pc (min. 100 pcs)'
   },
+},
+
 
    {
     id: 'pvcs',
@@ -272,6 +301,12 @@ const allItems = [
      waterproof, and professional-looking ID cards with sharp, full-color printing. Whether it's for employees, 
      students, or VIP guests, we provide customized designs, barcode or QR code integration, photo ID printing, 
      and optional lamination.`,
+
+      sizes: [
+    'Wallet size',
+    '2.2 x 3.4 inches',
+    'Custom sizes upon request'
+  ],
   },
   
   
@@ -285,6 +320,12 @@ const allItems = [
      We offer premium booklet cover printing designed to elevate your presentations, catalogs, reports, and
       marketing materials. Choose from a variety of paper stocks, finishes (matte, gloss, or velvet), and binding 
       options.`,
+
+    sizes: [
+    'A4 Size',
+    'A5 Size',
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -296,6 +337,12 @@ const allItems = [
     description: `Need tickets for your next big event? We’ve got you covered!
                   Our printing services offer high-quality, customizable event tickets perfect for concerts, 
                   raffles, seminars, festivals, and more.`,
+
+    sizes: [
+    'A4 Size',
+    'A5 Size',
+    'Custom sizes upon request'
+  ],
   },
 
    {
