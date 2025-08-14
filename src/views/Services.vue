@@ -282,6 +282,7 @@
             <v-col cols="12" md="5">
               <v-hover v-slot="{ isHovering, props }">
                 <v-card
+                  :ref="el => cardRefs[i] = el"
                   class="custom-hover-card"
                   :class="{ 'on-hover': isHovering }"
                   :elevation="isHovering ? 12 : 2"
@@ -310,13 +311,13 @@
 
                       <v-dialog max-width="600">
                         <template v-slot:activator="{ props: activatorProps }">
-                          <v-btn
-                            color="blue"
-                            variant="flat"
-                            @click="$router.push({ name: 'Examples', params: { id: item.id } })"
-                          >
-                            View More
-                          </v-btn>
+                         <v-btn
+  color="blue"
+  variant="flat"
+  @click="$router.push({ name: 'Examples', params: { id: item.id }, query: { page: currentPage, card: i } })"
+>
+  View More
+</v-btn>
                         </template>
 
                       </v-dialog>
@@ -463,10 +464,12 @@ import cal from "@/assets/calling-cards/calling.png";
 import rece from "@/assets/receipts/receiptsss.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { nextTick } from 'vue';
 
-
+const route = useRoute()
 const scrolling = ref(false);
 const drawer = ref(false);
+const cardRefs = ref([]);
 
 const items = ref([
   {
@@ -589,7 +592,6 @@ const paginatedItems = computed(() => {
 })
 
 const totalPages = computed(() => Math.ceil(items.value.length / itemsPerPage))
-const route = useRoute();
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -600,6 +602,18 @@ const navLinks = [
 
 onMounted(() => {
 
+  if (route.query.page) {
+    currentPage.value = Number(route.query.page)
+   nextTick(() => {
+      if (route.query.card) {
+        const cardRef = 'card-' + route.query.card
+        const cardEl = document.querySelector(`[ref='${cardRef}']`)
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+      }
+    })
+  }
   const savedPage = sessionStorage.getItem('servicesPage')
   if (savedPage) {
     currentPage.value = parseInt(savedPage)

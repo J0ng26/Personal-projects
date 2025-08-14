@@ -120,18 +120,22 @@
 
 
   <!-- Add back button -->
-  <v-btn
-    color="primary"
-    class="ma-14"
-    @click="$router.go(-1)"
-  >
-    <v-icon left>mdi-arrow-left</v-icon>
-    Back to Services
-  </v-btn>
-
+  <v-row>
+  <v-col cols="12" md="6" lg="4">
+    <v-btn
+  data-aos="fade-up"
+  class="mt-16 ml-8 d-flex justify-start"
+  style="width: max-content; font-size: 15px; padding-left: 20px; padding-right: 24px;"
+  @click="goBackToServices"
+>
+  <v-icon left size="24">mdi-arrow-left</v-icon>
+  Back to Services
+</v-btn>
+  </v-col>
+</v-row>
    <!-- Heading Block -->
     <div data-aos="fade-up" >
-  <v-container class="pa-4 pa-md-3 mt-10">
+  <v-container class="pa-4 pa-md-3 mt-8">
   <v-row justify="center">
     <v-col cols="12" md="10">
       <h2 class="text-left" style="font-size: 38px; font-weight: 900;">
@@ -165,7 +169,6 @@
     </v-col>
   </v-row>
 </v-container>
-
 
 
     <v-row justify="center" class="mt-5">
@@ -269,7 +272,7 @@ import receipt2 from "@/assets/receipts/receipt5.jpg";
 import receipt3 from "@/assets/receipts/receipt6.jpg";
 import receipt4 from "@/assets/receipts/receipts5.jpg";
 
-
+const router = useRouter()
 const route = useRoute()
 
 const allItems = [
@@ -480,4 +483,15 @@ function openPreview(imageUrl) {
   previewDialog.value = true;
 }
 
+function goBackToServices() {
+  router.push({
+    name: 'Services',
+    query: {
+      page: route.query.page,
+      card: route.query.card
+    }
+  })
+}
+
 </script>
+
