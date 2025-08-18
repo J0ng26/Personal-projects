@@ -361,6 +361,10 @@ with high-quality printing and durable materials.`,
     carouselImages: [magnetss, magnetss1],
     description: `Looking for a creative way to promote your business or add a personal touch to your giveaways? 
     We now offer high-quality custom magnets—perfect for business promos, event souvenirs, fridge décor, and more!`,
+
+     sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
    {
@@ -372,6 +376,10 @@ with high-quality printing and durable materials.`,
     description: `We now offer professional custom form printing—perfect for businesses, schools, clinics, and more! 
     Whether it's application forms, order forms, invoices, registration forms, or any custom layout, we deliver clean, organized, 
     and ready-to-use prints.`,
+
+     sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -392,6 +400,10 @@ with high-quality printing and durable materials.`,
     carouselImages: [pla1,pla2,pla3,med1],
     description: `Looking for a sleek and professional way to recognize excellence? Our Acrylic Plaques and Custom 
     Medals are perfectfor corporate awards, school recognition, sports events, and commemorative gifts.`,
+
+     sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -403,6 +415,10 @@ with high-quality printing and durable materials.`,
     description: `Keep your identification secure and accessible with our high-quality ID Lanyards. 
     Perfect for schools, offices, events, and organizations, these lanyards are available in a variety of colors 
      and can be customized with your logo or design.`,
+
+      sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
    {
@@ -413,6 +429,10 @@ with high-quality printing and durable materials.`,
     carouselImages: [sint, sint1, sint2, sint3], // Replace with actual sintra image variables
     description: `Showcase your brand or message with our Sintra Boards—perfect for indoor signage, displays, and presentations. 
     These lightweight yet durable PVC foam boards offer a smooth surface for high-quality prints and long-lasting visual impact.`,
+
+     sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -424,6 +444,10 @@ with high-quality printing and durable materials.`,
     description: `Make a statement with our Sublimation T-Shirts—designed for vibrant, full-color prints that never fade or peel. 
     Ideal for team uniforms, promotional apparel, events, and custom gifts. Lightweight, breathable, and fully customizable to fit your
     brand or style.`,
+
+     sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -434,6 +458,11 @@ with high-quality printing and durable materials.`,
     carouselImages: [mag1, mag2, mag3, mag4], // Replace with actual sintra image variables
     description: `Sip in style with our high-quality Sublimation Mugs—perfect for custom designs, logos, photos, and messages. 
 Ideal for corporate giveaways, personalized gifts, events, or daily use. Durable, vibrant, and dishwasher-safe for long-lasting impressions.`,
+    
+ sizes: [
+    'Custom sizes upon request'
+  ],
+ 
   },
 
   {
@@ -444,6 +473,10 @@ Ideal for corporate giveaways, personalized gifts, events, or daily use. Durable
   carouselImages: [flyer1, flyer2, flyer3, flyer4], // Replace with actual flyer image variables
   description: `Promote your business, event, or message with eye-catching Flyers—designed to grab attention and leave a lasting impression. 
 Available in various sizes and finishes, our flyers are perfect for marketing campaigns, announcements, handouts, and more.`,
+
+ sizes: [
+    'Custom sizes upon request'
+  ],
   },
 
   {
@@ -454,6 +487,10 @@ Available in various sizes and finishes, our flyers are perfect for marketing ca
   carouselImages: [card1, card2], // Replace with actual calling card image variables
   description: `Make a strong first impression with professionally printed Calling Cards—perfect for networking, branding, and business introductions. 
 Customizable with your logo, contact details, and design, our cards are printed on premium stock with a variety of finishes to match your style.`,
+
+ sizes: [
+    'Custom sizes upon request'
+  ],
 },
 
 {
@@ -464,6 +501,10 @@ Customizable with your logo, contact details, and design, our cards are printed 
   carouselImages: [receipt1, receipt2, receipt3, receipt4], // Replace with actual receipt image variables
   description: `Keep your business organized and professional with custom-printed Receipts—ideal for retail, services, and transactions of all kinds. 
 We offer various sizes and formats, including carbonless (NCR) copies, tailored to your branding and record-keeping needs.`,
+
+ sizes: [
+    'Custom sizes upon request'
+  ],
 },
 
 ]

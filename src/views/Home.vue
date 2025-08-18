@@ -652,7 +652,7 @@ const navLinks = [
 
 onMounted(() => {
   AOS.init({
-    duration: 1000,
+    duration: 1500,
    once: false, // Change to false for re-trigger on scroll or if true only animate once on scroll 
   });
 });

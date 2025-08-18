@@ -77,37 +77,81 @@
       </v-row>
 
  <!-- Contact Form -->
-      <v-card class="mx-auto elevation-6 mt-10" max-width="800" style="border-radius: 16px; padding: 30px; background-color: #fff;">
-        <v-container>
-          <v-row justify="center">
-            <v-col cols="12" class="text-center mb-6">
-              <h2 style="color: black;">Send a Message</h2>
-              <p style="color: black; font-size: 16px;">For printing service inquiries, custom orders, or collaborations—drop us a message.</p>
+     <v-card
+  class="mx-auto elevation-6 mt-10"
+  max-width="800"
+  style="border-radius: 16px; padding: 30px; background-color: #fff;"
+>
+  <v-container>
+    <v-row justify="center">
+      <v-col cols="12" class="text-center mb-6">
+        <h2 style="color: black;">Send a Message</h2>
+        <p style="color: black; font-size: 16px;">
+          For printing service inquiries, custom orders, or collaborations—drop us a message.
+        </p>
+      </v-col>
+
+      <v-col cols="12">
+        <v-form @submit.prevent="submit">
+          <v-row dense>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="form.name"
+                label="Full Name"
+                variant="outlined"
+                :error-messages="errors.name"
+              />
             </v-col>
+
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="form.email"
+                label="Email"
+                variant="outlined"
+                :error-messages="errors.email"
+              />
+            </v-col>
+
+            <!-- SUBJECT DROPDOWN -->
             <v-col cols="12">
-              <v-form @submit.prevent="submit">
-                <v-row dense>
-                  <v-col cols="12" md="6">
-                    <v-text-field v-model="form.name" label="Full Name" variant="outlined" :error-messages="errors.name" />
-                  </v-col>
-                  <v-col cols="12" md="6">
-                    <v-text-field v-model="form.email" label="Email" variant="outlined" :error-messages="errors.email" />
-                  </v-col>
-                  <v-col cols="12">
-                    <v-text-field v-model="form.subject" label="Subject" variant="outlined" />
-                  </v-col>
-                  <v-col cols="12">
-                    <v-textarea v-model="form.message" label="Message" variant="outlined" rows="5" auto-grow :error-messages="errors.message" />
-                  </v-col>
-                  <v-col cols="12" class="text-center">
-                    <v-btn type="submit" color="blue-darken-2" size="large" rounded class="mt-2 px-8">Send Inquiry</v-btn>
-                  </v-col>
-                </v-row>
-              </v-form>
+              <v-select
+                v-model="form.subject"
+                :items="subjects"
+                label="Subject"
+                variant="outlined"
+                clearable
+              />
+            </v-col>
+
+            <v-col cols="12">
+              <v-textarea
+                v-model="form.message"
+                label="Message"
+                variant="outlined"
+                rows="5"
+                auto-grow
+                :error-messages="errors.message"
+              />
+            </v-col>
+
+            <v-col cols="12" class="text-center">
+              <v-btn
+                type="submit"
+                color="blue-darken-2"
+                size="large"
+                rounded
+                class="mt-2 px-8"
+              >
+                Send Inquiry
+              </v-btn>
             </v-col>
           </v-row>
-        </v-container>
-      </v-card>
+        </v-form>
+      </v-col>
+    </v-row>
+  </v-container>
+</v-card>
+
       </div>
 
        <!-- Map -->
@@ -223,28 +267,49 @@
 </template>
 
 <script setup>
-import { ref, onMounted} from "vue";
+import { ref, onMounted, watch, nextTick } from "vue";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 const route = useRoute();
 const drawer = ref(false);
+
 const form = ref({
   name: "",
   email: "",
   subject: "",
   message: "",
 });
+
+const subjects = ref([
+  "POSTER CALENDAR",
+  "PVC ID",
+  "BOOKLET COVER",
+  "TICKETS",
+  "REF MAGNETS",
+  "RISOGRAPH PRINTING",
+  "TARPAULIN PRINTING",
+  "ACRYLIC PLAQUES AND MEDALS",
+  "LANYARDS",
+  "SINTRA BOARD",
+  "SUBLIMATION PRINTING",
+  "MUGS",
+  "FLYERS",
+  "CALLING CARDS",
+  "RECEIPTS",
+]);
+
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Contact', to: '/contact' },
-]
+];
+
 onMounted(() => {
   AOS.init({
     duration: 1000,
-    once: false, // Change to false for re-trigger on scroll or if true only animate once on scroll 
+    once: false,
   });
 });
 
@@ -274,7 +339,8 @@ function validateForm() {
 
 function submit() {
   if (!validateForm()) return;
-    const templateParams = {
+
+  const templateParams = {
     user_name: form.value.name,
     user_email: form.value.email,
     subject: form.value.subject,
@@ -283,15 +349,14 @@ function submit() {
 
   emailjs
     .send(
-      "service_t8o82et", // e.g., 'service_abc123'
-      "template_s8htvba", // e.g., 'template_xyz456'
+      "service_t8o82et",
+      "template_s8htvba",
       templateParams,
-      "rZDZr5T3m-E-gqIDO" // e.g., '4ASDFdfASDFA-sdf'
+      "rZDZr5T3m-E-gqIDO"
     )
     .then(() => {
       alert("Email sent successfully!");
 
-      // Clear form
       form.value.name = "";
       form.value.email = "";
       form.value.subject = "";
@@ -303,6 +368,7 @@ function submit() {
     });
 }
 </script>
+
 
 <style>
 
